@@ -13,9 +13,6 @@ const group = (reason: string, mismatches: string[]): KnownMismatch[] =>
  * run fails if an entry stops occurring, so this list can only shrink.
  */
 export const KNOWN_MISMATCHES: KnownMismatch[] = [
-  ...group("GET /api/tv (no channel) is not an API endpoint. Confirmed live: 404.", [
-    "GET https://lichess.org/api/tv UNKNOWN_PATH",
-  ]),
   ...group("Spec gap: /api/timeline exists (live returns 401 without a token) but isn't in the spec.", [
     "GET https://lichess.org/api/timeline UNKNOWN_PATH",
   ]),
