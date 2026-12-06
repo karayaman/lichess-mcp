@@ -27,10 +27,6 @@ export const KNOWN_MISMATCHES: KnownMismatch[] = [
     "POST /api/tournament/{id} MISSING_FIELD clockTime",
     "POST /api/tournament/{id} MISSING_FIELD minutes",
   ]),
-  ...group("Spec takes chapter tags as a pgn field; the tool can only send name.", [
-    "POST /api/study/{studyId}/{chapterId}/tags MISSING_FIELD pgn",
-    "POST /api/study/{studyId}/{chapterId}/tags UNKNOWN_FIELD name",
-  ]),
   ...group("Value outside the spec's enum. Lichess accepted it live (200), so it may be ignored rather than rejected.", [
     "GET /api/team/{teamId}/arena BAD_QUERY_VALUE status=\"30\" not in [created, started, finished]",
     "GET /api/team/{teamId}/swiss BAD_QUERY_VALUE status=\"30\" not in [created, started, finished]",
