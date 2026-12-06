@@ -19,10 +19,6 @@ export const KNOWN_MISMATCHES: KnownMismatch[] = [
   ...group("Spec gap: /api/timeline exists (live returns 401 without a token) but isn't in the spec.", [
     "GET https://lichess.org/api/timeline UNKNOWN_PATH",
   ]),
-  ...group("Spec wants a form body; the tool sends JSON.", [
-    "POST /api/challenge/{challengeId}/decline WRONG_CONTENT_TYPE sent application/json, spec wants application/x-www-form-urlencoded",
-    "POST /api/tournament WRONG_CONTENT_TYPE sent application/json, spec wants application/x-www-form-urlencoded",
-  ]),
   ...group("Spec requires these fields on every edit; the tool allows partial updates, which Lichess likely rejects.", [
     "POST /api/swiss/{id}/edit MISSING_FIELD clock.increment",
     "POST /api/swiss/{id}/edit MISSING_FIELD clock.limit",
