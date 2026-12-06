@@ -16,14 +16,6 @@ export const KNOWN_MISMATCHES: KnownMismatch[] = [
   ...group("Spec gap: /api/timeline exists (live returns 401 without a token) but isn't in the spec.", [
     "GET https://lichess.org/api/timeline UNKNOWN_PATH",
   ]),
-  ...group("Spec requires these fields on every edit; the tool allows partial updates, which Lichess likely rejects.", [
-    "POST /api/swiss/{id}/edit MISSING_FIELD clock.increment",
-    "POST /api/swiss/{id}/edit MISSING_FIELD clock.limit",
-    "POST /api/swiss/{id}/edit MISSING_FIELD nbRounds",
-    "POST /api/tournament/{id} MISSING_FIELD clockIncrement",
-    "POST /api/tournament/{id} MISSING_FIELD clockTime",
-    "POST /api/tournament/{id} MISSING_FIELD minutes",
-  ]),
   ...group("Value outside the spec's enum. Lichess accepted it live (200), so it may be ignored rather than rejected.", [
     "GET /api/team/{teamId}/arena BAD_QUERY_VALUE status=\"30\" not in [created, started, finished]",
     "GET /api/team/{teamId}/swiss BAD_QUERY_VALUE status=\"30\" not in [created, started, finished]",
