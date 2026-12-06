@@ -16,12 +16,8 @@ export const KNOWN_MISMATCHES: KnownMismatch[] = [
   ...group("Spec gap: /api/timeline exists (live returns 401 without a token) but isn't in the spec.", [
     "GET https://lichess.org/api/timeline UNKNOWN_PATH",
   ]),
-  ...group("Value outside the spec's enum. Lichess accepted it live (200), so it may be ignored rather than rejected.", [
+  ...group("Spec gap: Lichess filters by numeric status (10/20/30) exactly as by created/started/finished (verified live on /arena; /swiss assumed the same).", [
     "GET /api/team/{teamId}/arena BAD_QUERY_VALUE status=\"30\" not in [created, started, finished]",
     "GET /api/team/{teamId}/swiss BAD_QUERY_VALUE status=\"30\" not in [created, started, finished]",
-  ]),
-  ...group("Query param not in the spec. Unverified whether Lichess honours it.", [
-    "GET /api/broadcast/{broadcastTournamentId} UNKNOWN_QUERY clocks",
-    "GET /api/broadcast/{broadcastTournamentId} UNKNOWN_QUERY comments",
   ]),
 ];
