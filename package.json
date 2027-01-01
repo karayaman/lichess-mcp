@@ -27,17 +27,17 @@
     "test:docker": "docker build -t lichess-mcp:smoke . && node scripts/docker-smoke.mjs lichess-mcp:smoke"
   },
   "dependencies": {
-    "@modelcontextprotocol/ext-apps": "^1.7.1",
+    "@modelcontextprotocol/ext-apps": "^2.2.0",
     "@modelcontextprotocol/sdk": "^1.32.2",
     "chess.js": "^1.4.0",
-    "dotenv": "^16.3.1",
+    "dotenv": "^18.0.10",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": ">=22.12.0",
+    "@types/node": ">=26.6.12",
     "@vitest/coverage-v8": "^5.0.5",
     "chessground": "^9.2.1",
-    "typescript": "^5.3.3",
+    "typescript": "^7.1.2",
     "vite": "^8.3.5",
     "vite-plugin-singlefile": "^2.3.4",
     "vitest": "^5.0.4"
